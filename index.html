@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨越与陷落 · 韩国如何突破中等收入陷阱 | 发展经济学小组汇报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a1e13; --ink-rgb:42,30,19;
+    --paper:#eedfc7; --paper-rgb:238,223,199;
+    --paper-tint:#e0d0b6; --ink-tint:#3a2a1d;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --serif-en:"Playfair Display","Source Serif 4",Georgia,serif;
+    --serif-body-en:"Source Serif 4",Georgia,serif;
+    --serif-zh:"Noto Serif SC",source-han-serif-sc,serif;
+    --sans-zh:"Noto Sans SC",source-han-sans-sc,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans-zh);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+  canvas.bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;transition:opacity 1.2s ease}
+  canvas#bg-light{opacity:0} canvas#bg-dark{opacity:1}
+  body.light-bg canvas#bg-light{opacity:1} body.light-bg canvas#bg-dark{opacity:0}
+  body.low-power canvas.bg{display:none!important}
+
+  #deck{position:fixed;inset:0;width:10000vw;height:100vh;display:flex;flex-wrap:nowrap;transition:transform .9s cubic-bezier(.77,0,.175,1);z-index:10;will-change:transform}
+  .slide{width:100vw;height:100vh;flex:0 0 100vw;position:relative;padding:6vh 6vw 10vh 6vw;display:flex;flex-direction:column;overflow:hidden}
+  .slide.light{color:var(--ink);background:var(--paper)}
+  .slide.dark{color:var(--paper);background:var(--ink)}
+
+  .slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:background .7s ease}
+  .slide.light::before{background:rgba(var(--paper-rgb),.78);backdrop-filter:blur(3px)}
+  .slide.dark::before{background:rgba(var(--ink-rgb),.78);backdrop-filter:blur(3px)}
+  .slide.hero.light::before{background:rgba(var(--paper-rgb),.16);backdrop-filter:none}
+  .slide.hero.dark::before{background:rgba(var(--ink-rgb),.12);backdrop-filter:none}
+  .slide.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .slide.hero.light::after{background:linear-gradient(180deg,rgba(var(--paper-rgb),.28) 0%,rgba(var(--paper-rgb),0) 14%,rgba(var(--paper-rgb),0) 86%,rgba(var(--paper-rgb),.28) 100%)}
+  .slide.hero.dark::after{background:linear-gradient(180deg,rgba(var(--ink-rgb),.32) 0%,rgba(var(--ink-rgb),0) 14%,rgba(var(--ink-rgb),0) 86%,rgba(var(--ink-rgb),.32) 100%)}
+
+  .chrome{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:max(11px,.78vw);letter-spacing:.2em;text-transform:uppercase;opacity:.62}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:max(11px,.78vw);letter-spacing:.18em;text-transform:uppercase;opacity:.5}
+  .foot .title{font-family:var(--serif-zh);font-weight:400;letter-spacing:.05em;text-transform:none;opacity:.75;font-size:13px}
+
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:6px 14px;border:1px solid currentColor;opacity:.85}
+  .rule{width:100%;height:1px;background:currentColor;opacity:.25;margin:3vh 0}
+  .rule.v{width:1px;height:100%;margin:0}
+
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:2.6vh}
+  .display{font-family:var(--serif-en);font-weight:700;font-size:11vw;line-height:.92;letter-spacing:-.025em}
+  .display-zh{font-family:var(--serif-zh);font-weight:700;font-size:7.8vw;line-height:1.04;letter-spacing:-.005em}
+  .h1-zh{font-family:var(--serif-zh);font-weight:700;font-size:4.6vw;line-height:1.12;letter-spacing:-.005em}
+  .h2-zh{font-family:var(--serif-zh);font-weight:600;font-size:3.2vw;line-height:1.2;letter-spacing:0}
+  .h3-zh{font-family:var(--serif-zh);font-weight:500;font-size:1.9vw;line-height:1.35}
+  .body-zh{font-family:var(--sans-zh);font-weight:400;font-size:max(15px,1.22vw);line-height:1.75;opacity:.82;letter-spacing:.01em}
+  .body-serif{font-family:var(--serif-zh);font-weight:400;font-size:max(15px,1.3vw);line-height:1.65;opacity:.88}
+  .lead{font-family:var(--serif-zh);font-weight:400;font-size:1.75vw;line-height:1.5;opacity:.86}
+  .meta{font-family:var(--mono);font-size:max(11px,.88vw);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .big-num{font-family:var(--serif-en);font-weight:800;font-size:10vw;line-height:.85;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .mid-num{font-family:var(--serif-en);font-weight:700;font-size:5.5vw;line-height:.88;letter-spacing:-.02em;font-feature-settings:"tnum"}
+  .ghost{font-family:var(--serif-en);font-weight:900;font-size:34vw;line-height:.8;opacity:.06;letter-spacing:-.04em;position:absolute;font-feature-settings:"tnum"}
+  em{font-style:italic;font-family:var(--serif-en)}
+  .en{font-family:var(--serif-en);font-style:italic;font-weight:500}
+
+  .col{display:flex;flex-direction:column;gap:2.4vh}
+  .row{display:flex;align-items:center;gap:3vw}
+  .grid-6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4vw 6vw;flex:1;align-content:center;padding:2vh 0}
+  .grid-9{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3vh 4vw;flex:1;align-content:center}
+  .grid-4{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4vh 6vw;flex:1;align-content:center}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;flex:1;align-content:center}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;flex:1;align-items:center}
+  .split-55{display:grid;grid-template-columns:55fr 45fr;gap:5vw;flex:1;align-items:stretch}
+  .fill{flex:1}
+  .center{align-items:center;justify-content:center;text-align:center}
+  .bottom-left{position:absolute;left:6vw;bottom:9vh;max-width:50vw}
+  .bottom-right{position:absolute;right:6vw;bottom:9vh;max-width:50vw;text-align:right}
+  .top-right{position:absolute;right:6vw;top:6vh;text-align:right}
+
+  .stat{display:flex;flex-direction:column;gap:1vh;align-items:flex-start}
+  .stat .n{font-family:var(--serif-en);font-weight:800;font-size:8vw;line-height:.88;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .stat .l{font-family:var(--sans-zh);font-size:max(13px,1.05vw);opacity:.7;margin-top:1vh;font-weight:400;line-height:1.5}
+  .stat .m{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin-bottom:.2vh}
+
+  .callout{padding:3vh 2.4vw;border-left:3px solid currentColor;position:relative;font-family:var(--serif-zh);font-size:max(15px,1.2vw);line-height:1.55;opacity:.92}
+  .slide.light .callout{background:rgba(var(--ink-rgb),.05)}
+  .slide.dark .callout{background:rgba(var(--paper-rgb),.06)}
+  .callout .cite,.callout-src{display:block;margin-top:1.6vh;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  .callout .q-big{font-family:var(--serif-zh);font-weight:600;font-size:max(17px,1.6vw);line-height:1.42}
+
+  .rowline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:2vw;padding:2.2vh 0;border-top:1px solid currentColor;align-items:center;border-color:rgba(127,127,127,.25)}
+  .rowline:last-child{border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25)}
+  .rowline .k{font-family:var(--serif-zh);font-weight:700;font-size:1.7vw}
+  .rowline .v{font-family:var(--sans-zh);font-weight:400;font-size:max(14px,1.2vw);opacity:.85;line-height:1.55}
+  .rowline .m{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;justify-self:end}
+
+  .pillar{display:flex;flex-direction:column;gap:1.8vh}
+  .pillar .ic{font-family:var(--serif-en);font-style:italic;font-size:2.6vw;opacity:.45;font-weight:400}
+  .pillar .t{font-family:var(--serif-zh);font-weight:700;font-size:2.4vw;line-height:1.1}
+  .pillar .d{font-family:var(--sans-zh);font-weight:400;font-size:max(14px,1.1vw);opacity:.76;line-height:1.6}
+
+  .sign{font-family:var(--serif-en);font-style:italic;font-weight:500;font-size:2vw;opacity:.7}
+  .hi{position:relative;display:inline}
+  .slide.dark .hi::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.05em;height:.28em;background:rgba(var(--paper-rgb),.15);z-index:-1}
+  .slide.light .hi::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.05em;height:.28em;background:rgba(var(--ink-rgb),.08);z-index:-1}
+
+  .ico{width:1em;height:1em;display:inline-block;vertical-align:-.12em;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+  .frame-img{overflow:hidden;position:relative;background:rgba(0,0,0,.04);box-sizing:border-box;width:100%;border-radius:4px}
+  .slide.dark .frame-img{background:rgba(255,255,255,.04)}
+  .frame-img > img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .frame-img.fit-contain > img{object-fit:contain;object-position:center center}
+  .frame-img.r-16x9{aspect-ratio:16/9;max-height:64vh}
+  .frame-img.r-16x10{aspect-ratio:16/10;max-height:56vh}
+  .frame-img.r-4x3{aspect-ratio:4/3;max-height:56vh}
+  .frame-img.r-3x2{aspect-ratio:3/2;max-height:46vh}
+  .frame-img.r-3x4{aspect-ratio:3/4;max-height:60vh}
+  .frame-img.r-1x1{aspect-ratio:1/1;max-height:50vh}
+  .frame-img.h-16{height:16vh} .frame-img.h-18{height:18vh}
+  .frame-img.h-22{height:22vh} .frame-img.h-26{height:26vh}
+  .frame-img.h-28{height:28vh}
+  .frame-cap,.img-cap{display:block;margin-top:.8vh;font-family:var(--mono);font-size:max(10px,.8vw);letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+  figure.tile{display:flex;flex-direction:column;margin:0;min-width:0}
+  figure.tile > .frame-img{flex:0 0 auto}
+
+  #nav{position:fixed;left:50%;bottom:2.6vh;transform:translateX(-50%);z-index:30;display:flex;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #nav .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s ease;border:0;padding:0}
+  #nav .dot:hover{background:rgba(255,255,255,.5);transform:scale(1.15)}
+  #nav .dot.active{background:rgba(255,255,255,.95);width:22px;border-radius:999px}
+  body.light-bg #nav{background:rgba(255,255,255,.25)}
+  body.light-bg #nav .dot{background:rgba(var(--ink-rgb),.25)}
+  body.light-bg #nav .dot.active{background:rgba(var(--ink-rgb),.9)}
+  #hint{position:fixed;bottom:3vh;right:3vw;z-index:30;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.4;mix-blend-mode:difference;color:#aaa}
+  body.low-power #hint{opacity:.72;color:var(--paper);mix-blend-mode:normal}
+  body.light-bg.low-power #hint{color:var(--ink)}
+
+  .frame{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .frame.grid-2-7-5,.frame.grid-2-6-6,.frame.grid-2-8-4,.frame.grid-3-3,.frame.grid-6{display:grid}
+
+  .h-hero{font-family:var(--serif-zh);font-weight:900;font-size:10vw;line-height:.96;letter-spacing:-.02em}
+  .h-xl{font-family:var(--serif-zh);font-weight:700;font-size:6.2vw;line-height:1.08;letter-spacing:-.01em}
+  .h-sub{font-family:var(--serif-zh);font-weight:500;font-size:3.1vw;line-height:1.25;letter-spacing:0;opacity:.7}
+  .h-md{font-family:var(--serif-zh);font-weight:600;font-size:2.3vw;line-height:1.3}
+  .h-hero-en,.h-xl-en{font-family:var(--serif-en);letter-spacing:-.025em}
+
+  .meta-row{display:flex;gap:1.2em;align-items:baseline;flex-wrap:wrap;font-family:var(--mono);font-size:max(12px,.92vw);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+
+  .stat-card{display:flex;flex-direction:column;gap:.8vh;align-items:flex-start;padding-top:1.6vh;border-top:1px solid currentColor;border-color:rgba(127,127,127,.3)}
+  .stat-card .stat-label{font-family:var(--mono);font-size:max(10px,.78vw);letter-spacing:.24em;text-transform:uppercase;opacity:.55}
+  .stat-card .stat-nb{font-family:var(--serif-en);font-weight:800;font-size:5.8vw;line-height:.9;letter-spacing:-.03em;font-feature-settings:"tnum";margin-top:.4vh}
+  .stat-card .stat-nb .stat-unit{font-family:var(--serif-zh);font-weight:500;font-size:.38em;letter-spacing:0;opacity:.72;margin-left:.14em}
+  .stat-card .stat-note{font-family:var(--sans-zh);font-weight:400;font-size:max(13px,1.05vw);line-height:1.5;opacity:.72;margin-top:.6vh}
+  .grid-4 .stat-card .stat-nb{font-size:5vw}
+  .grid-3 .stat-card .stat-nb{font-size:6.8vw}
+
+  .grid-2-7-5{display:grid;grid-template-columns:7fr 5fr;gap:3vw 4vh;align-items:start}
+  .grid-2-6-6{display:grid;grid-template-columns:1fr 1fr;gap:3vw 4vh;align-items:start}
+  .grid-2-8-4{display:grid;grid-template-columns:8fr 4fr;gap:3vw 4vh;align-items:start}
+  .grid-3-3{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:2.4vh 2vw}
+  figure.frame-img{margin:0;display:flex;flex-direction:column;min-width:0}
+
+  .hero-bg-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:.45;filter:brightness(.7)}
+  .slide.hero.light .hero-bg-img{opacity:.35;filter:brightness(.85)}
+
+  .pipeline-section{margin-top:4.4vh;padding-top:2.8vh;border-top:1px dashed rgba(127,127,127,.32)}
+  .pipeline-section:first-of-type{border-top:0;padding-top:0;margin-top:3vh}
+  .pipeline-label{font-family:var(--mono);font-size:max(11px,.85vw);letter-spacing:.24em;text-transform:uppercase;opacity:.62;margin-bottom:2.2vh}
+  .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vw}
+  .pipeline[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+  .pipeline[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+  .pipeline[data-cols="6"]{grid-template-columns:repeat(6,1fr)}
+  .step{display:flex;flex-direction:column;gap:.8vh;padding-top:1.4vh;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+  .step-nb{font-family:var(--serif-en);font-style:italic;font-weight:500;font-size:1.15vw;opacity:.45}
+  .step-title{font-family:var(--sans-zh);font-weight:700;font-size:1.55vw;letter-spacing:.01em;line-height:1.2}
+  .step-desc{font-family:var(--sans-zh);font-weight:400;font-size:max(12px,.95vw);line-height:1.45;opacity:.72}
+
+  .spiral{display:flex;flex-direction:column;gap:1.2vh;align-items:flex-start;position:relative;padding-left:3vw}
+  .spiral::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:currentColor;opacity:.25;border-radius:1px}
+  .spiral .item{font-family:var(--sans-zh);font-size:max(14px,1.1vw);line-height:1.6;opacity:.88;display:flex;align-items:center;gap:1vw}
+  .spiral .item .nb{font-family:var(--serif-en);font-weight:800;font-size:2vw;opacity:.5;min-width:3vw}
+  .spiral .item .arrow{font-family:var(--serif-en);opacity:.35;font-size:1.2vw}
+
+  [data-anim]{opacity:1}
+  body.motion-ready [data-anim]{opacity:0}
+  body.motion-ready [data-anim="left"]{transform:translateX(-24px)}
+  body.motion-ready [data-anim="right"]{transform:translateX(24px)}
+  body.motion-ready [data-anim="line"]{opacity:0;transform:translateY(10px)}
+  body.low-power #deck{transition:none!important}
+  body.low-power *{animation:none!important;transition:none!important}
+  body.low-power.motion-ready [data-anim],
+  body.low-power [data-anim]{opacity:1!important;transform:none!important}
+
+  @media (max-width:900px){
+    .display{font-size:16vw} .display-zh{font-size:12vw} .h1-zh{font-size:7vw}
+    .h-hero{font-size:14vw} .h-xl{font-size:9vw}
+    .grid-2-7-5,.grid-2-6-6,.grid-2-8-4,.grid-3-3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<script>
+  (function(){
+    const KEY='guizang-ppt-low-power';
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stored=localStorage.getItem(KEY);
+    window.__lowPowerMode=stored==='1'||(stored===null&&reduced);
+    function u(){const h=document.getElementById('hint');if(h)h.textContent='← → 翻页 · B '+(window.__lowPowerMode?'动态':'静态')+' · ESC 索引';}
+    window.__setLowPowerMode=function(on,opts){
+      window.__lowPowerMode=!!on;document.body.classList.toggle('low-power',window.__lowPowerMode);
+      if(opts.persist!==false)localStorage.setItem(KEY,window.__lowPowerMode?'1':'0');
+      if(window.__lowPowerMode&&document.getAnimations)document.getAnimations().forEach(a=>a.cancel());
+      u();dispatchEvent(new CustomEvent('ppt-low-power-change',{detail:{on:window.__lowPowerMode}}));
+      if(window.__playSlide)window.__playSlide(window.__currentSlideIndex||0);
+    };
+    document.body.classList.toggle('low-power',window.__lowPowerMode);
+    addEventListener('DOMContentLoaded',u,{once:true});
+  })();
+</script>
+
+<canvas id="bg-dark" class="bg"></canvas>
+<canvas id="bg-light" class="bg"></canvas>
+<div id="hint">← → 翻页 · B 静态 · ESC 索引</div>
+
+<div id="deck">
+
+<!-- ═══════════════════════ PART I · 引言与背景 ═══════════════════════ -->
+
+<!-- 01 · 封面 -->
+<section class="slide hero dark">
+  <div class="chrome"><div>发展经济学 · 小组汇报</div><div>01 / 34</div></div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>发展经济学 · 小组汇报</div>
+    <h1 class="h-hero" style="font-size:7.2vw" data-anim>跨越与陷落</h1>
+    <h2 class="h-sub" data-anim>韩国如何突破"中等收入陷阱"？</h2>
+    <p class="lead" style="max-width:56vw" data-anim>—— 基于与巴西的对比分析</p>
+    <div class="meta-row" data-anim><span>李奥琳</span><span>·</span><span>王天玉</span><span>·</span><span>曾子杰</span><span>·</span><span>张增辉</span></div>
+  </div>
+  <div class="foot"><div>发展经济学小组汇报</div><div>— 2026 —</div></div>
+</section>
+
+<!-- 02 · 目录 -->
+<section class="slide light">
+  <div class="chrome"><div>CONTENTS · 目录</div><div>02 / 34</div></div>
+  <div class="frame" style="padding-top:4vh">
+    <div class="kicker" data-anim>四大部分 · 目录导航</div>
+    <h2 class="h-xl" style="margin-bottom:5vh" data-anim>CONTENTS</h2>
+    <div class="grid-4" style="gap:4vh 5vw">
+      <div class="pillar" data-anim><div class="ic">01</div><div class="t">引言与背景</div><div class="d">情境代入 · 概念界定 · 分析框架</div></div>
+      <div class="pillar" data-anim><div class="ic">02</div><div class="t">韩国崛起纵览</div><div class="d">"三级跳" · 四个发展阶段 · 成功要素</div></div>
+      <div class="pillar" data-anim><div class="ic">03</div><div class="t">韩巴模式对比</div><div class="d">五大维度 · 巴西陷阱螺旋 · 对比总结</div></div>
+      <div class="pillar" data-anim><div class="ic">04</div><div class="t">反思与启示</div><div class="d">后陷阱困境 · 核心结论 · 遗留问题</div></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 02 · CONTENTS</div><div>— · —</div></div>
+</section>
+
+<!-- 03 · 情境代入——两个国家的命运分岔 -->
+<section class="slide dark" data-animate="directional">
+  <div class="chrome"><div>PART I · 引言与背景</div><div>03 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>情境代入</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>两个国家的命运分岔</h2>
+    <div class="split" style="margin-top:4vh">
+      <div data-anim="left" style="padding:3vh 2vw; border-left:3px solid currentColor; opacity:.88">
+        <div class="kicker" style="opacity:.9">1960 年</div>
+        <p class="body-zh">韩国人均GDP不到<strong>100美元</strong>，靠美援度日，被认为"没有希望的国家"。</p>
+        <p class="body-zh" style="margin-top:1.5vh">巴西人均GDP约<strong>300美元</strong>，拥有广阔土地和资源，被视为"未来之国"。</p>
+      </div>
+      <div data-anim="right" style="padding:3vh 2vw; border-left:3px solid currentColor">
+        <div class="kicker" style="opacity:.9">2020 年</div>
+        <p class="body-zh">韩国人均GDP超<strong>3万美元</strong>，跻身发达经济体。</p>
+        <p class="body-zh" style="margin-top:1.5vh">巴西人均GDP不到<strong>7,000美元</strong>，经历多次危机，长期徘徊在中等收入区间。</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:3vh" data-anim><div class="q-big">1967年两国差距达到峰值，巴西人均GNI是韩国的2.2倍；自80年代起韩国反超。2019年韩国人均GDP达3.14万美元，是巴西的3倍。</div></div>
+    <p class="lead" style="margin-top:2vh; text-align:center" data-anim>是什么导致了命运的分岔？</p>
+  </div>
+  <div class="foot"><div>Page 03 · 情境代入  |  世界银行 WDI</div><div>— · —</div></div>
+</section>
+
+<!-- 04 · 概念界定——什么是"中等收入陷阱" -->
+<section class="slide light">
+  <div class="chrome"><div>PART I · 概念界定</div><div>04 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>概念界定 · 世界银行《东亚复兴》《China 2030》</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>什么是"中等收入陷阱"？</h2>
+    <div class="split-55" style="margin-top:4vh">
+      <div>
+        <p class="body-serif" style="font-size:max(16px,1.4vw)" data-anim>一个国家在达到中等收入水平后，<strong>劳动力成本上升失去低成本优势</strong>，又没能力向高附加值产业升级，陷入增长停滞。</p>
+        <div class="callout" style="margin-top:3vh" data-anim>
+          <div class="q-big">成功跨越者（韩国、日本）向上突破；陷入者（巴西、阿根廷）在中等收入区间长期徘徊。</div>
+          <div class="callout-src">— World Bank · East Asian Renaissance</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">韩国人均GDP 1980 → 2019</div><div class="stat-nb" style="font-size:4vw">$1.7K<span class="stat-unit">→ $31.4K</span></div><div class="stat-note">人均GDP增长18倍，成功跨越</div></div>
+        <div class="stat-card"><div class="stat-label">巴西人均GDP 1980 → 2019</div><div class="stat-nb" style="font-size:4vw">$1.9K<span class="stat-unit">→ $8.7K</span></div><div class="stat-note">人均GDP增长不足5倍，长期徘徊</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 04 · 概念界定  |  World Bank · Maddison Project</div><div>— · —</div></div>
+</section>
+
+<!-- 05 · 任务阐述——三个核心问题 -->
+<section class="slide hero dark">
+  <div class="chrome"><div>PART I · 研究问题</div><div>05 / 34</div></div>
+  <div class="frame" style="display:grid; gap:6vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>核心问题 · 我们试图回答什么</div>
+    <div style="display:grid; gap:4vh">
+      <h3 class="h-md" style="font-size:3vw" data-anim><span style="font-family:var(--serif-en);font-weight:800;margin-right:1vw">01</span> 韩国做对了什么？</h3>
+      <h3 class="h-md" style="font-size:3vw" data-anim><span style="font-family:var(--serif-en);font-weight:800;margin-right:1vw">02</span> 巴西哪里出错了？</h3>
+      <h3 class="h-md" style="font-size:3vw" data-anim><span style="font-family:var(--serif-en);font-weight:800;margin-right:1vw">03</span> 对后发国家有何启示？</h3>
+    </div>
+    <p class="lead" style="max-width:52vw" data-anim>纵剖韩国发展史，横比韩巴模式差异——从战略选择、制度安排、人力资本三个维度展开。</p>
+  </div>
+  <div class="foot"><div>Page 05 · 研究问题</div><div>— · —</div></div>
+</section>
+
+<!-- 06 · 分析框架总览图 -->
+<section class="slide light">
+  <div class="chrome"><div>PART I · 分析框架</div><div>06 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>分析框架 · 纵剖韩国 + 横比韩巴</div>
+    <h2 class="h-xl" style="font-size:4.8vw; margin-bottom:4vh" data-anim>分析框架总览</h2>
+    <div class="split-55">
+      <div style="display:flex; flex-direction:column; gap:2vh">
+        <p class="body-serif" style="font-weight:600" data-anim>纵向 —— 韩国崛起的"三级跳"</p>
+        <div class="pipeline-section"><div class="pipeline" data-cols="4">
+          <div class="step" data-anim><div class="step-nb">1953-61</div><div class="step-title">战后恢复期</div><div class="step-desc">美援依赖·农业为主</div></div>
+          <div class="step" data-anim><div class="step-nb">1962-72</div><div class="step-title">劳动密集型工业化</div><div class="step-desc">出口导向轻工业</div></div>
+          <div class="step" data-anim><div class="step-nb">1973-90</div><div class="step-title">重化工业跃进</div><div class="step-desc">钢铁造船汽车</div></div>
+          <div class="step" data-anim><div class="step-nb">1990s-今</div><div class="step-title">技术密集型转型</div><div class="step-desc">半导体·韩流·创新</div></div>
+        </div></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2vh">
+        <p class="body-serif" style="font-weight:600" data-anim>横向 —— 韩巴五大维度分岔</p>
+        <div style="display:flex; flex-direction:column; gap:1.2vh" data-anim>
+          <div style="font-family:var(--mono);font-size:max(10px,.75vw);letter-spacing:.2em;opacity:.6">01 · 产业战略 &nbsp; 02 · 人力资本 &nbsp; 03 · 收入分配</div>
+          <div style="font-family:var(--mono);font-size:max(10px,.75vw);letter-spacing:.2em;opacity:.6">04 · 制度能力 &nbsp; 05 · 外部环境与地缘政治</div>
+        </div>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big" style="font-size:max(14px,1.3vw)">纵剖历史看"如何做"，横比模式看"为何不同"——两条线索交汇于制度与战略的差异。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 06 · 分析框架</div><div>— · —</div></div>
+</section>
+
+<!-- ═══════════════════════ PART II · 纵向剖析 ═══════════════════════ -->
+
+<!-- 07 · Part II 幕封 -->
+<section class="slide hero light">
+  <div class="chrome"><div>PART II · 纵向剖析</div><div>07 / 34</div></div>
+  <div class="frame" style="display:grid; gap:5vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>第二部分 · 纵向剖析：韩国崛起三级跳</div>
+    <h1 class="h-hero" style="font-size:7.5vw" data-anim>韩国崛起的"三级跳"</h1>
+    <p class="lead" style="max-width:52vw" data-anim>从战后最贫困国家之一，到全球第10大经济体——韩国用不到70年完成了从农业国到创新型发达经济体的转身。</p>
+  </div>
+  <div class="foot"><div>Part II · 纵向剖析  |  1953 — 至今</div><div>— · —</div></div>
+</section>
+
+<!-- 08 · 1960年代起点——贫穷的农业国 -->
+<section class="slide light">
+  <div class="chrome"><div>PART II · 1960s起点</div><div>08 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>起点 · 1960年代的韩国</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>1960年代起点：贫穷的农业国</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>韩国60年代初的贫困程度常被低估——<strong>人均GDP甚至低于不少非洲国家</strong>。农业占GDP近半，工业基础几乎为零。殖民时期日本留下的一些基础设施，战后被破坏严重。</p>
+        <p class="body-zh" style="margin-top:2vh" data-anim>1961年，军人出身的<strong>朴正熙</strong>上台，启动第一个五年计划，开创"<strong>发展型国家</strong>"模式——政府强力干预经济，但始终把企业推向国际市场。</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">韩国人均GDP（1961年）</div><div class="stat-nb" style="font-size:4vw">$93</div><div class="stat-note">低于加纳、肯尼亚等非洲国家</div></div>
+        <div class="stat-card"><div class="stat-label">农业占GDP比重</div><div class="stat-nb" style="font-size:4vw">~50<span class="stat-unit">%</span></div><div class="stat-note">农业占GDP近半，工业几乎为零</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 08 · 1960s起点  |  World Bank WDI · Maddison Project</div><div>— · —</div></div>
+</section>
+
+<!-- 09 · 第一跳——出口导向的轻工业时代 -->
+<section class="slide dark">
+  <div class="chrome"><div>PART II · 第一跳</div><div>09 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>第一跳 · 出口导向轻工业 1962–1972</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>第一跳：出口导向的轻工业时代</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>1965年韩日邦交正常化获得赔偿金和贷款。抓住日本劳动力成本上升、向海外转移劳动密集型产业的窗口，大力发展<strong>纺织、假发、胶合板</strong>等轻工业。</p>
+        <p class="body-zh" style="margin-top:2vh" data-anim>建立出口加工区，对出口企业给予贷款补贴、汇率贬值（1964年货币改革）。这一阶段积累了外汇，更重要的是让韩国企业<strong>学会了在国际市场参与竞争</strong>。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big" style="font-size:max(14px,1.2vw)">理论挂钩：比较优势理论（赫克歇尔-俄林模型）——利用当时最丰裕的要素（劳动力）。</div></div>
+      </div>
+      <div data-anim><div class="stat-card"><div class="stat-label">出口额 1962 → 1972</div><div class="stat-nb" style="font-size:4.5vw">$55M<span class="stat-unit">→ $1.6B</span></div><div class="stat-note">出口增长近30倍</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 09 · 第一跳  |  KITA · 张夏准《韩国式资本主义》</div><div>— · —</div></div>
+</section>
+
+<!-- 10 · 案例聚焦——出口加工区与产业纪律 -->
+<section class="slide light">
+  <div class="chrome"><div>PART II · 案例聚焦</div><div>10 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>案例聚焦 · 马山出口自由区</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>案例聚焦：出口加工区与产业纪律</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>以<strong>马山出口自由区</strong>（1970年设立）为例。外资企业在此设厂，政府规定必须达到一定出口比例。对出口企业，政府提供低息贷款、减税，<strong>但前提是必须完成出口目标，否则取消优惠</strong>。</p>
+        <p class="body-zh" style="margin-top:2vh" data-anim>这形成了"<strong>出口纪律</strong>"——企业必须不断提升效率，因为要在国际市场真刀真枪竞争。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big" style="font-size:max(14px,1.2vw)">这就是韩国产业政策区别于拉美进口替代的关键——后者的保护<strong>没有竞争约束</strong>。</div></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1.2vh" data-anim>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;opacity:.5;text-transform:uppercase">The Export Discipline Cycle</div>
+        <div style="display:flex;flex-direction:column;gap:.8vh">
+          <div class="step" style="border-top-width:2px"><div class="step-nb">01</div><div class="step-title">优惠激励</div><div class="step-desc">低息贷款·减税·补贴</div></div>
+          <div class="step"><div class="step-nb">02</div><div class="step-title">出口目标</div><div class="step-desc">必须完成出口指标</div></div>
+          <div class="step"><div class="step-nb">03</div><div class="step-title">国际竞争</div><div class="step-desc">全球市场真刀真枪</div></div>
+          <div class="step"><div class="step-nb">04</div><div class="step-title">效率提升</div><div class="step-desc">不提升就被淘汰</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 10 · 出口纪律  |  Masan Free Export Zone</div><div>— · —</div></div>
+</section>
+
+<!-- 11 · 过渡——为什么要转向重化工业 -->
+<section class="slide hero dark">
+  <div class="chrome"><div>PART II · 转折</div><div>11 / 34</div></div>
+  <div class="frame" style="display:grid; gap:5vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>转折点 · 1973 重化工业宣言</div>
+    <h1 class="h-hero" style="font-size:7vw" data-anim>为什么要转向<span style="display:block">重化工业？</span></h1>
+    <div class="split" style="margin-top:2vh">
+      <p class="lead" data-anim>轻工业天花板：劳动力成本上升，后发国家也开始出口轻工产品。</p>
+      <p class="lead" data-anim>安全需求：美国从亚洲战略收缩，韩国需要建立自主国防工业。</p>
+    </div>
+    <p class="body-zh" data-anim style="opacity:.75">1973年，朴正熙发表《重化工业宣言》，政府强势引导资源转向钢铁、造船、石化、机械、电子、有色金属六大战略产业。</p>
+  </div>
+  <div class="foot"><div>Page 11 · 转折  |  Heavy & Chemical Industry Drive 1973</div><div>— · —</div></div>
+</section>
+
+<!-- 12 · 第二跳——重化工业驱动 -->
+<section class="slide light">
+  <div class="chrome"><div>PART II · 第二跳</div><div>12 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>第二跳 · 重化工业驱动 1973–1990</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>第二跳：重化工业驱动</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>政府动用了几乎所有的政策工具——国有银行按政府指令发放<strong>低息贷款</strong>、税收减免、进口保护（国内市场留给本国企业）、敦促企业引进技术。<strong>财阀在这个时期迅速膨胀</strong>。</p>
+        <p class="body-zh" style="margin-top:1.5vh" data-anim>标志性成果：<strong>浦项制铁</strong>建成世界级钢铁厂、<strong>现代重工</strong>蔚山船厂建成时是全球最大船厂之一。到80年代末，韩国已跻身全球造船、电子、汽车主要生产国。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big" style="font-size:max(14px,1.2vw)">理论挂钩：大推进理论、不平衡增长理论——政府在基础设施和战略部门集中投资，带动全产业链。</div></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">六大战略产业</div><div class="stat-nb" style="font-size:3.5vw">6</div><div class="stat-note">钢铁·造船·石化·机械·电子·有色金属</div></div>
+        <div class="stat-card"><div class="stat-label">标志性成果</div><div class="stat-nb" style="font-size:3.2vw">POSCO</div><div class="stat-note">浦项制铁 · 现代重工蔚山船厂——全球最大</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 12 · 第二跳  |  POSCO · Hyundai Heavy Industries</div><div>— · —</div></div>
+</section>
+
+<!-- 13 · 财阀的崛起——政府-银行-企业的铁三角 -->
+<section class="slide dark">
+  <div class="chrome"><div>PART II · 财阀崛起</div><div>13 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>财阀崛起 · 政府-银行-企业铁三角</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>财阀的崛起：政府-银行-企业的铁三角</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>韩国财阀（<strong>三星、现代、LG、大宇</strong>等）的形成不是纯市场自发，而是政府深度介入塑造的结果。政府控制银行信贷分配，优先支持执行政府产业战略的企业。受扶持的企业在出口和重化工领域扩张成功，获得更多信贷，形成"<strong>大而不倒</strong>"。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big">优点：集中力量办大事、快速追赶。<br>缺陷：金融风险高度集中于财阀、政商勾结、中小企业发展空间被挤压——为1997年危机埋下隐患。</div></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1vh" data-anim>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;opacity:.5;text-transform:uppercase;margin-bottom:1vh">The Iron Triangle</div>
+        <div style="display:flex;align-items:center;gap:1vw;font-family:var(--sans-zh);font-size:max(13px,1.1vw);padding:1.5vh 1.5vw;border:1px solid rgba(255,255,255,.18)"><strong>政府</strong> → 信用分配/许可</div>
+        <div style="text-align:center;opacity:.4;font-family:var(--serif-en)">↓</div>
+        <div style="display:flex;align-items:center;gap:1vw;font-family:var(--sans-zh);font-size:max(13px,1.1vw);padding:1.5vh 1.5vw;border:1px solid rgba(255,255,255,.18)"><strong>银行</strong> → 低息贷款</div>
+        <div style="text-align:center;opacity:.4;font-family:var(--serif-en)">↓</div>
+        <div style="display:flex;align-items:center;gap:1vw;font-family:var(--sans-zh);font-size:max(13px,1.1vw);padding:1.5vh 1.5vw;border:1px solid rgba(255,255,255,.18)"><strong>财阀</strong> → 执行产业战略</div>
+        <div style="text-align:center;opacity:.4;font-family:var(--serif-en)">↓</div>
+        <div style="display:flex;align-items:center;gap:1vw;font-family:var(--sans-zh);font-size:max(13px,1.1vw);padding:1.5vh 1.5vw;border:1px solid rgba(255,255,255,.18)">出口业绩/政治献金 → <strong>回流政府</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 13 · 财阀崛起  |  Alice Amsden · 张夏准</div><div>— · —</div></div>
+</section>
+
+<!-- 14 · 1988汉城奥运会——向世界宣告崛起 -->
+<section class="slide light">
+  <div class="chrome"><div>PART II · 汉城奥运会</div><div>14 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>转折点 · 1988 汉城奥运会</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>1988 汉城奥运会：向世界宣告崛起</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-serif" style="font-size:max(16px,1.4vw)" data-anim>这是韩国从"<strong>追赶者</strong>"到"<strong>准发达经济体</strong>"的形象转折点。奥运会展示了韩国的经济成就，也是政治民主化（1987年民主化宣言）后的国际亮相。</p>
+        <div class="callout" style="margin-top:3vh" data-anim><div class="q-big">到 1988 年，韩国人均GDP已超 <span style="font-family:var(--serif-en);font-weight:800;font-size:1.4em">$4,000</span>，基本接近高收入经济体门槛。</div></div>
+      </div>
+      <div data-anim>
+        <div style="display:flex;flex-direction:column;gap:1.5vh">
+          <div style="display:flex;align-items:center;gap:1.5vw;font-family:var(--mono);font-size:max(11px,.9vw);letter-spacing:.15em;opacity:.7"><span style="font-family:var(--serif-en);font-weight:800;font-size:2vw;opacity:.55">1987</span> 民主化宣言</div>
+          <div style="width:1px;height:3vh;background:currentColor;opacity:.2;margin-left:1vw"></div>
+          <div style="display:flex;align-items:center;gap:1.5vw;font-family:var(--mono);font-size:max(11px,.9vw);letter-spacing:.15em;opacity:.7"><span style="font-family:var(--serif-en);font-weight:800;font-size:2vw;opacity:.55">1988</span> 汉城奥运会 · 人均GDP超$4,000</div>
+          <div style="width:1px;height:3vh;background:currentColor;opacity:.2;margin-left:1vw"></div>
+          <div style="display:flex;align-items:center;gap:1.5vw;font-family:var(--mono);font-size:max(11px,.9vw);letter-spacing:.15em;opacity:.7"><span style="font-family:var(--serif-en);font-weight:800;font-size:2vw;opacity:.55">1990s</span> 跻身全球造船·电子·汽车主要生产国</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 14 · 汉城奥运会  |  KDI · World Bank</div><div>— · —</div></div>
+</section>
+
+<!-- 15 · 第三跳——危机、改革与技术转型 -->
+<section class="slide dark">
+  <div class="chrome"><div>PART II · 第三跳</div><div>15 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>第三跳 · 技术密集型转型 1990s至今</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>第三跳：危机、改革与技术转型</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>1997年亚洲金融危机暴露了韩国模式的深层问题：<strong>财阀过度负债、银行坏账严重</strong>。韩元大幅贬值，韩国被迫接受IMF救助，条件是金融、企业、劳动力市场等结构性改革。</p>
+        <p class="body-zh" style="margin-top:1.5vh" data-anim>这场危机意外成为"<strong>创造性毁灭</strong>"——多家财阀倒闭或合并，银行体系重组，劳动力市场变得有弹性，外资进入。改革后，韩国经济迅速反弹，大力投资<strong>半导体、显示屏、智能手机、文化创意</strong>（K-pop、韩剧），完成向创新驱动转型。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big" style="font-size:max(14px,1.2vw)">理论挂钩：创造性破坏（熊彼特）——危机倒逼制度变迁，完成从粗放扩张到创新驱动的转型。</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">三星DRAM全球份额</div><div class="stat-nb" style="font-size:4vw">#1</div><div class="stat-note">三星电子全球DRAM市场份额第一（1997–2010持续扩大）</div></div>
+        <div class="stat-card"><div class="stat-label">研发支出 / GDP</div><div class="stat-nb" style="font-size:4vw">4.9<span class="stat-unit">%</span></div><div class="stat-note">2022年韩国研发支出占GDP比重全球第二</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 15 · 第三跳  |  IMF · Samsung Electronics</div><div>— · —</div></div>
+</section>
+
+<!-- 16 · 小结——韩国成功要素 -->
+<section class="slide hero light">
+  <div class="chrome"><div>PART II · 小结</div><div>16 / 34</div></div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>小结 · 韩国成功要素</div>
+    <h1 class="h-hero" style="font-size:6.5vw" data-anim>韩国成功要素</h1>
+    <div class="grid-3" style="gap:3vw; margin-top:3vh">
+      <div class="stat-card" data-anim><div class="stat-label">高储蓄 / 高投资</div><div class="stat-nb" style="font-size:4vw">35<span class="stat-unit">%+</span></div><div class="stat-note">国民储蓄率长期维持高位，支撑持续投资</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">教育先行</div><div class="stat-nb" style="font-size:4vw">99<span class="stat-unit">%</span></div><div class="stat-note">中学入学率，在还很穷时就大力投入教育</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">有效政府 + 竞争约束</div><div class="stat-nb" style="font-size:3.5vw">出口导向</div><div class="stat-note">政府干预伴以出口纪律，保护不保护落后</div></div>
+    </div>
+    <p class="lead" style="margin-top:2vh; text-align:center" data-anim>危机倒逼改革 · 持续研发投入（R&D/GDP 4.9%） · 将人口红利转化为创新红利</p>
+  </div>
+  <div class="foot"><div>Page 16 · 韩国成功要素  |  End of Part II</div><div>— · —</div></div>
+</section>
+
+<!-- ═══════════════════════ PART III · 横向对比 ═══════════════════════ -->
+
+<!-- 17 · Part III 幕封——过渡与对比框架引入 -->
+<section class="slide hero dark">
+  <div class="chrome"><div>PART III · 横向对比</div><div>17 / 34</div></div>
+  <div class="frame" style="display:grid; gap:5vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>第三部分 · 为何是韩国而不是巴西</div>
+    <h1 class="h-hero" style="font-size:6.5vw" data-anim>为何是韩国，<span style="display:block">而不是巴西？</span></h1>
+    <p class="lead" style="max-width:52vw" data-anim>韩国的故事讲完了，我们自然会问：那些同样起点的国家呢？从五个核心维度对比韩国与巴西的模式分岔。</p>
+  </div>
+  <div class="foot"><div>Page 17 · Part III · 横向对比</div><div>— · —</div></div>
+</section>
+
+<!-- 18 · 对比维度一——产业战略：出口导向 vs 进口替代 -->
+<section class="slide light" data-animate="directional">
+  <div class="chrome"><div>PART III · 产业战略</div><div>18 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>维度一 · 产业战略</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>产业战略：出口导向 vs 进口替代</h2>
+    <div class="split" style="margin-top:3vh">
+      <div data-anim="left" style="padding:3vh 2vw; border-left:3px solid currentColor; opacity:.92">
+        <div class="kicker" style="opacity:.9">韩国 · 出口导向</div>
+        <p class="body-zh">国际市场 → 竞争 → 效率。韩国企业必须到国际市场参与竞争，效率在竞争中提升。</p>
+        <div style="margin-top:1.5vh;font-family:var(--serif-en);font-weight:800;font-size:2.4vw;opacity:.6">✓ 竞争约束</div>
+      </div>
+      <div data-anim="right" style="padding:3vh 2vw; border-left:3px solid currentColor; opacity:.72">
+        <div class="kicker" style="opacity:.9">巴西 · 进口替代</div>
+        <p class="body-zh">高壁垒 → 无竞争 → 低效。巴西长期用高关税保护本国工业，企业没有竞争压力。</p>
+        <div style="margin-top:1.5vh;font-family:var(--serif-en);font-weight:800;font-size:2.4vw;opacity:.6">✗ 保护无约束</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:3vh" data-anim><div class="q-big">结果：韩国产品走向世界，巴西工业长期没有形成国际竞争力。选择性产业政策的成与败——关键在于有无竞争约束和出口纪律。</div></div>
+  </div>
+  <div class="foot"><div>Page 18 · 产业战略  |  Export-Oriented vs Import Substitution</div><div>— · —</div></div>
+</section>
+
+<!-- 19 · 对比维度二——人力资本：全民教育 vs 精英教育 -->
+<section class="slide dark">
+  <div class="chrome"><div>PART III · DIMENSION 02</div><div>19 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>维度二 · 人力资本</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>人力资本：全民教育 vs 精英教育</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>韩国从1960年代起就大力普及初等教育，教育投入占财政的比重在发展中国家中名列前茅。到1980年代已基本普及中等教育，培养了大量高素质劳动力，为产业升级提供了人力基础。</p>
+        <p class="body-zh" style="margin-top:1.5vh" data-anim>巴西长期忽视基础教育，优质资源集中在城市富裕阶层的学校和公立大学，来自贫困家庭的孩子在起点就落后了。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big">当跨国公司在1980年代寻找更高技能劳动力时，韩国有充足的熟练工人和工程师，巴西严重短缺。</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">韩国 · 中学入学率</div><div class="stat-nb" style="font-size:4.5vw">99<span class="stat-unit">%</span></div><div class="stat-note">韩国中学入学率（1980s已基本普及）</div></div>
+        <div class="stat-card"><div class="stat-label">巴西 · 成人识字率</div><div class="stat-nb" style="font-size:4.2vw">Lag</div><div class="stat-note">巴西基础教育长期落后于同等收入国家</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 19 · 人力资本  |  World Bank · SE.SEC.NENR</div><div>— · —</div></div>
+</section>
+
+<!-- 20 · 对比维度三——收入分配：土改平等 vs 土地集中 -->
+<section class="slide light">
+  <div class="chrome"><div>PART III · 收入分配</div><div>20 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>维度三 · 收入分配</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>收入分配：土改平等 vs 土地集中</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>韩国在1940年代末和1960年代初进行了较为彻底的<strong>土地改革</strong>，将日本殖民者和大地主的土地分配给农民。这创造了相对公平的初始条件，扩大了国内需求，也为后来的工业化提供了稳定的农村社会和劳动力来源。</p>
+        <p class="body-zh" style="margin-top:1.5vh" data-anim>巴西则从未进行彻底土改，极少数人拥有大量土地，财富代际传递，国内市场狭窄，社会矛盾尖锐。</p>
+        <div class="callout" style="margin-top:2vh" data-anim><div class="q-big">一个相对平等的起点，让经济增长的成果能被更广泛分享，反过来支撑消费和人力资本积累。</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">韩国 · 土地改革</div><div class="stat-nb" style="font-size:4vw">均分化</div><div class="stat-note">小片均分 → 广泛的中小自耕农阶层</div></div>
+        <div class="stat-card"><div class="stat-label">巴西 · 土地基尼系数</div><div class="stat-nb" style="font-size:4.5vw">0.6+</div><div class="stat-note">土地基尼系数曾达世界最高之一</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 20 · 收入分配  |  SWIID · Academic Literature</div><div>— · —</div></div>
+</section>
+
+<!-- 21 · 对比维度四——制度能力：发展型政府 vs 寻租型政府 -->
+<section class="slide dark">
+  <div class="chrome"><div>PART III · DIMENSION 04</div><div>21 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>维度04 · 制度能力：发展型 vs 寻租型政府</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>制度能力：发展型政府 vs 寻租型政府</h2>
+    <div style="margin-top:3vh">
+      <div class="rowline" data-anim><div class="k">政策连贯性</div><div class="v">韩国：长期稳定的产业政策  /  巴西：政策频繁反转</div><div class="m">高 / 低</div></div>
+      <div class="rowline" data-anim><div class="k">官僚自主性</div><div class="v">韩国：技术官僚独立于裙带政治  /  巴西：精英俘获</div><div class="m">高 / 低</div></div>
+      <div class="rowline" data-anim><div class="k">政商关系</div><div class="v">韩国："胡萝卜加大棒"互惠型  /  巴西：寻租型</div><div class="m">互惠 / 寻租</div></div>
+      <div class="rowline" data-anim><div class="k">执行效率</div><div class="v">韩国：执行长期规划能力高  /  巴西：政策反复</div><div class="m">高 / 低</div></div>
+      <div class="rowline" data-anim><div class="k">竞争约束</div><div class="v">韩国：企业必须到国际市场参与竞争  /  巴西：无外部纪律约束</div><div class="m">是 / 否</div></div>
+    </div>
+    <div class="callout" style="margin-top:3vh" data-anim><div class="q-big">理论挂钩：制度经济学（Acemoglu & Robinson）——韩国形成"发展型国家"；巴西政策制定长期受精英利益集团和民粹政治周期影响。</div></div>
+  </div>
+  <div class="foot"><div>Page 21 · 制度能力  |  Acemoglu & Robinson · Developmental State</div><div>— · —</div></div>
+</section>
+
+<!-- 22 · 对比维度五——外部环境与地缘政治 -->
+<section class="slide light">
+  <div class="chrome"><div>PART III · DIMENSION 05</div><div>22 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>维度05 · 外部环境与地缘政治</div>
+    <h2 class="h-xl" style="font-size:4.8vw" data-anim>外部环境与地缘政治</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>冷战格局下，美国出于地缘政治需要，对韩国提供了大量经济和军事援助，并向韩国开放市场和技术。<strong>韩国抓住了这个窗口</strong>，将援助和外部市场转化为发展动力。</p>
+        <p class="body-zh" style="margin-top:1.5vh" data-anim>巴西虽然也有援助和市场，但缺乏韩国的"<strong>危机感</strong>"——近邻有朝鲜的威胁，必须快速富强。拉美在冷战后期陷入债务危机，外部环境恶化。</p>
+      </div>
+      <div data-anim>
+        <div class="callout"><div class="q-big">"韩国有一种巴西从未经历过的'危机感'——边境对面就是敌对的邻居。"</div><div class="callout-src">—— 发展经济学文献</div></div>
+        <div style="margin-top:2vh;font-family:var(--mono);font-size:max(10px,.75vw);letter-spacing:.15em;opacity:.6;text-transform:uppercase">
+          韩国：1950-60年代大量美援 + 市场准入 + 安全保护伞<br>
+          巴西：虽有援助但缺乏外部威胁驱动的改革紧迫感
+        </div>
+      </div>
+    </div>
+    <p class="body-zh" style="margin-top:2vh; opacity:.78" data-anim>外部条件相似，但<strong>响应策略和内部制度</strong>决定了不同结果。</p>
+  </div>
+  <div class="foot"><div>Page 22 · Geopolitics  |  Cold War · US Alliance System</div><div>— · —</div></div>
+</section>
+
+<!-- 23 · 巴西的"陷阱螺旋"图解 -->
+<section class="slide dark">
+  <div class="chrome"><div>PART III · 巴西分析</div><div>23 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>恶性循环 · 陷阱螺旋</div>
+    <h2 class="h-xl" style="font-size:5vw" data-anim>巴西的"陷阱螺旋"</h2>
+    <div class="split" style="margin-top:3vh">
+      <div class="spiral" data-anim>
+        <div class="item"><span class="nb">01</span> 土地集中 <span class="arrow">→</span></div>
+        <div class="item"><span class="nb">02</span> 国内市场狭小 <span class="arrow">→</span></div>
+        <div class="item"><span class="nb">03</span> 资源依赖 <span class="arrow">→</span></div>
+        <div class="item"><span class="nb">04</span> 低储蓄与低投资 <span class="arrow">→</span></div>
+        <div class="item"><span class="nb">05</span> 增长停滞 <span class="arrow">→</span></div>
+        <div class="item"><span class="nb">06</span> 危机 → 循环往复</div>
+      </div>
+      <div>
+        <p class="body-zh" data-anim>土地和财富集中 → 国内市场狭小 → 内需无法拉动增长 → 依赖资源出口 → 经济波动大，储蓄率低、投资少 → 难以产业升级 → 增长停滞 → 再危机……<strong>循环往复</strong>。</p>
+        <div class="callout" style="margin-top:3vh" data-anim><div class="q-big">巴西基尼系数一度高达 <span style="font-family:var(--serif-en);font-weight:800;font-size:1.3em">0.6</span> — 位居世界最高之列。这一恶性循环持续了数十年。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Page 23 · Brazil Trap Spiral  |  Vicious Cycle Analysis</div><div>— · —</div></div>
+</section>
+
+<!-- 24 · 韩巴五大维度对比总结 -->
+<section class="slide light">
+  <div class="chrome"><div>PART III · 对比总结</div><div>24 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>五大维度 · 韩巴对比总结</div>
+    <h2 class="h-xl" style="font-size:4.6vw" data-anim>韩巴五大维度对比总结</h2>
+    <div style="margin-top:3vh">
+      <div class="rowline" data-anim><div class="k">产业战略</div><div class="v">KOREA: 韩国：出口导向（有竞争约束）  /  巴西：进口替代 / BRAZIL: Import Substitution</div><div class="m">01</div></div>
+      <div class="rowline" data-anim><div class="k">人力资本</div><div class="v">KOREA: 韩国：全民基础教育，中学入学率99%  /  巴西：精英教育 / BRAZIL: Elite-focused</div><div class="m">02</div></div>
+      <div class="rowline" data-anim><div class="k">收入分配</div><div class="v">KOREA: 韩国：土地改革创造公平起点  /  巴西：极端集中 / BRAZIL: Extreme concentration</div><div class="m">03</div></div>
+      <div class="rowline" data-anim><div class="k">制度能力</div><div class="v">KOREA: 韩国：发展型政府，嵌入自主性  /  巴西：寻租型政府 / BRAZIL: Rent-seeking state</div><div class="m">04</div></div>
+      <div class="rowline" data-anim><div class="k">地缘政治窗口</div><div class="v">KOREA: 韩国：以紧迫感抓住冷战机遇  /  巴西：窗口未被利用 / BRAZIL: Window not utilized</div><div class="m">05</div></div>
+    </div>
+    <div class="callout" style="margin-top:3vh" data-anim><div class="q-big">"有效制度 + 正确战略 = 跨越陷阱；　制度错配 + 战略失当 = 陷入泥潭"</div><div class="callout-src">—— Part III 结束 · 韩巴对比分析</div></div>
+  </div>
+  <div class="foot"><div>Page 24 · Summary Matrix  |  End of Part III</div><div>— · —</div></div>
+</section>
+
+<!-- ═══════════════════════ PART IV · 反思与启示 ═══════════════════════ -->
+
+<!-- 25 · 新挑战过渡页 -->
+<section class="slide hero dark">
+  <img class="hero-bg-img" src="../images/18.png" alt="新挑战">
+  <div class="chrome"><div>PART IV · 反思与启示</div><div>25 / 34</div></div>
+  <div class="frame" style="display:grid; gap:5vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>后陷阱困境 · 新的挑战</div>
+    <h1 class="h-hero" style="font-size:8vw" data-anim>新挑战</h1>
+    <p class="lead" style="max-width:58vw" data-anim>"如果故事到此为止，韩国就是一个童话般的成功案例。但发展没有终点。韩国经济发展迎来了新的挑战。"</p>
+  </div>
+  <div class="foot"><div>Page 25 · Part IV  |  反思与启示</div><div>— · —</div></div>
+</section>
+
+<!-- 26 · 后陷阱困境之一——贫富分化与财阀垄断 -->
+<section class="slide light">
+  <div class="chrome"><div>后陷阱困境一 · 基尼系数 · CEIC</div><div>26 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="split-55" style="gap:4vw; align-items:start">
+      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:2.4vh">
+        <div>
+          <div class="kicker" data-anim>困境一 · 贫富分化与财阀垄断</div>
+          <h2 class="h-xl" style="font-size:4.4vw" data-anim>韩国的"后陷阱"困境之一</h2>
+          <h3 class="h-md" style="margin-top:1.5vh; opacity:.85" data-anim>—— 贫富分化与财阀垄断</h3>
+          <p class="body-zh" style="margin-top:2vh" data-anim>1997年后，贫富分化与区域发展不平衡愈加严重。韩国央行 2023 年报告显示，<strong>50.6%</strong> 的人口集中生活在面积占比 <strong>11.8%</strong> 的首尔都市圈内，人口集中度全球较高。</p>
+          <p class="body-zh" style="margin-top:1.5vh" data-anim>劳动力市场变得更有"弹性"，但导致非正规就业增加、收入差距扩大。财阀在危机后不但没有被削弱，反而更集中。</p>
+        </div>
+        <div class="callout" data-anim><span style="font-family:var(--sans-zh);font-size:max(13px,1vw);line-height:1.6;opacity:.78"><strong>基尼系数</strong>：衡量收入或财富分配不平等程度的指标，0 = 完全平等，1 = 完全集中。</span></div>
+      </div>
+      <div style="display:flex; justify-content:center; align-items:center; min-height:74vh">
+        <figure class="frame-img r-4x3" style="max-height:72vh; width:min(100%, 860px); margin:0 auto" data-anim>
+          <svg viewBox="0 0 1200 800" width="100%" height="100%" role="img" aria-label="历年基尼系数变化趋势（2006-2023）" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g26fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c58ae8" stop-opacity="0.78"/>
+                <stop offset="100%" stop-color="#c58ae8" stop-opacity="0.12"/>
+              </linearGradient>
+              <filter id="g26shadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#7b3db0" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect width="1200" height="800" fill="#fffdf9"/>
+            <rect x="18" y="18" width="1164" height="764" rx="18" fill="#ffffff" stroke="#ece3d3"/>
+            <text x="600" y="58" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#2a1e13">历年基尼系数变化趋势（2006-2023）</text>
+            <text x="600" y="90" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="16" fill="#6c5a48">韩国收入分配不平等走势</text>
+            <g transform="translate(86,120)">
+              <line x1="0" y1="580" x2="1050" y2="580" stroke="#b8a998" stroke-width="1.2"/>
+              <line x1="0" y1="40" x2="0" y2="580" stroke="#7d6b58" stroke-width="1.6"/>
+              <g stroke="#e4dbcf" stroke-dasharray="6 8" stroke-width="1">
+                <line x1="0" y1="580" x2="1050" y2="580"/>
+                <line x1="0" y1="445" x2="1050" y2="445"/>
+                <line x1="0" y1="310" x2="1050" y2="310"/>
+                <line x1="0" y1="175" x2="1050" y2="175"/>
+              </g>
+              <g font-family="IBM Plex Mono, Arial, sans-serif" font-size="16" fill="#5f5143" text-anchor="end">
+                <text x="-12" y="585">0.30</text>
+                <text x="-12" y="450">0.40</text>
+                <text x="-12" y="315">0.50</text>
+                <text x="-12" y="180">0.60</text>
+              </g>
+              <text x="-58" y="315" transform="rotate(-90 -58 315)" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="18" fill="#5f5143">基尼系数</text>
+              <path d="M0 570 L61.8 556.2 L123.5 562.0 L185.3 570.0 L247.1 575.1 L308.8 570.0 L370.6 570.0 L432.4 575.1 L494.1 575.1 L555.9 522.0 L617.6 526.0 L679.4 540.8 L741.2 548.0 L802.9 554.8 L864.7 552.1 L926.5 552.1 L988.2 73.8 L1050 270.0 L1050 580 L0 580 Z" fill="url(#g26fill)" filter="url(#g26shadow)"/>
+              <path d="M0 570 L61.8 556.2 L123.5 562.0 L185.3 570.0 L247.1 575.1 L308.8 570.0 L370.6 570.0 L432.4 575.1 L494.1 575.1 L555.9 522.0 L617.6 526.0 L679.4 540.8 L741.2 548.0 L802.9 554.8 L864.7 552.1 L926.5 552.1 L988.2 73.8 L1050 270.0" fill="none" stroke="#7b3db0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#7b3db0" stroke="#fff" stroke-width="2.4">
+                <circle cx="0" cy="570" r="6"/><circle cx="61.8" cy="556.2" r="6"/><circle cx="123.5" cy="562" r="6"/><circle cx="185.3" cy="570" r="6"/><circle cx="247.1" cy="575.1" r="6"/><circle cx="308.8" cy="570" r="6"/><circle cx="370.6" cy="570" r="6"/><circle cx="432.4" cy="575.1" r="6"/><circle cx="494.1" cy="575.1" r="6"/><circle cx="555.9" cy="522" r="6"/><circle cx="617.6" cy="526" r="6"/><circle cx="679.4" cy="540.8" r="6"/><circle cx="741.2" cy="548" r="6"/><circle cx="802.9" cy="554.8" r="6"/><circle cx="864.7" cy="552.1" r="6"/><circle cx="926.5" cy="552.1" r="6"/><circle cx="988.2" cy="73.8" r="6"/><circle cx="1050" cy="270" r="6"/>
+              </g>
+              <g font-family="IBM Plex Mono, Arial, sans-serif" font-size="13" fill="#5d2f83" text-anchor="middle">
+                <text x="0" y="618" transform="rotate(-45 0 618)">2006</text><text x="61.8" y="618" transform="rotate(-45 61.8 618)">2007</text><text x="123.5" y="618" transform="rotate(-45 123.5 618)">2008</text><text x="185.3" y="618" transform="rotate(-45 185.3 618)">2009</text><text x="247.1" y="618" transform="rotate(-45 247.1 618)">2010</text><text x="308.8" y="618" transform="rotate(-45 308.8 618)">2011</text><text x="370.6" y="618" transform="rotate(-45 370.6 618)">2012</text><text x="432.4" y="618" transform="rotate(-45 432.4 618)">2013</text><text x="494.1" y="618" transform="rotate(-45 494.1 618)">2014</text><text x="555.9" y="618" transform="rotate(-45 555.9 618)">2015</text><text x="617.6" y="618" transform="rotate(-45 617.6 618)">2016</text><text x="679.4" y="618" transform="rotate(-45 679.4 618)">2017</text><text x="741.2" y="618" transform="rotate(-45 741.2 618)">2018</text><text x="802.9" y="618" transform="rotate(-45 802.9 618)">2019</text><text x="864.7" y="618" transform="rotate(-45 864.7 618)">2020</text><text x="926.5" y="618" transform="rotate(-45 926.5 618)">2021</text><text x="988.2" y="618" transform="rotate(-45 988.2 618)">2022</text><text x="1050" y="618" transform="rotate(-45 1050 618)">2023</text>
+              </g>
+              <g font-family="IBM Plex Mono, Arial, sans-serif" font-size="13" fill="#7b3db0" text-anchor="middle">
+                <text x="0" y="557">0.317</text><text x="61.8" y="543.2">0.323</text><text x="123.5" y="549">0.320</text><text x="185.3" y="557">0.316</text><text x="247.1" y="562.1">0.312</text><text x="308.8" y="557">0.316</text><text x="370.6" y="557">0.316</text><text x="432.4" y="562.1">0.312</text><text x="494.1" y="562.1">0.312</text><text x="555.9" y="509">0.352</text><text x="617.6" y="513">0.349</text><text x="679.4" y="527.8">0.337</text><text x="741.2" y="535">0.332</text><text x="802.9" y="541.8">0.327</text><text x="864.7" y="539.1">0.329</text><text x="926.5" y="539.1">0.329</text><text x="988.2" y="60.8" fill="#d55">0.606</text><text x="1050" y="257">0.467</text>
+              </g>
+            </g>
+            <rect x="858" y="34" width="280" height="52" rx="10" fill="#fff8" stroke="#e5d8c8"/>
+            <circle cx="884" cy="60" r="6" fill="#7b3db0"/>
+            <text x="900" y="65" font-family="Noto Sans SC, sans-serif" font-size="16" fill="#2a1e13">基尼系数</text>
+          </svg>
+          <figcaption class="img-cap">历年基尼系数变化趋势（2006–2023）</figcaption>
+        </figure>
+      </div>
+  </div>
+  <div class="foot"><div>Page 26 · 贫富分化与财阀垄断  |  CEIC · 韩国央行</div><div>— · —</div></div>
+</section>
+
+<!-- 27 · 财阀经济集中度数据 -->
+<section class="slide dark">
+  <div class="chrome"><div>后陷阱困境一 · 财阀垄断</div><div>27 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>经济集中度 · 韩国 2020–2026</div>
+    <h2 class="h-xl" style="font-size:6vw; margin-bottom:2vh" data-anim>财阀支配力</h2>
+    <div class="grid-4" style="margin-bottom:2vh">
+      <div class="stat-card" data-anim><div class="stat-label">三星电子 / KOSPI市值占比</div><div class="stat-nb">22.68<span class="stat-unit">%</span></div><div class="stat-note">三星电子占KOSPI总市值（截至2026.04.24）</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">前四大财阀 / GDP（2020）</div><div class="stat-nb">40.8<span class="stat-unit">%</span></div><div class="stat-note">前4大财阀资产总额约占2020年韩国GDP</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">四大集团营收 / GDP（2023）</div><div class="stat-nb">52.9<span class="stat-unit">%</span></div><div class="stat-note">三星、SK、现代汽车、LG总销售额占韩国名义GDP</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">财阀就业贡献</div><div class="stat-nb" style="font-size:3.6vw">待解</div><div class="stat-note">大财阀集团能为多数人提供就业吗？</div></div>
+    </div>
+    <p class="body-zh" style="margin-top:1.5vh" data-anim>年轻人要么挤破头进三星或其他财阀集团，要么面临非正规就业的窘境。</p>
+  </div>
+  <div class="foot"><div>Page 27 · Chaebol Dominance  |  韩国公平交易委员会 · KOSPI</div><div>— · —</div></div>
+</section>
+
+<!-- 28 · 被绑架的韩国经济 -->
+<section class="slide light">
+  <div class="chrome"><div>后陷阱困境一 · 就业与增长脱节</div><div>28 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>无就业增长 · 财阀悖论</div>
+    <h2 class="h-xl" style="font-size:4.4vw" data-anim>被绑架的韩国经济</h2>
+    <div class="grid-4" style="margin-top:3vh">
+      <div class="stat-card" data-anim><div class="stat-label">财阀 / Nikkei Asia300 市值占比</div><div class="stat-nb">77<span class="stat-unit">%</span></div><div class="stat-note">财阀在Nikkei Asia300指数韩国企业市值占比</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">财阀+大企业 / 全国就业占比</div><div class="stat-nb">12<span class="stat-unit">%</span></div><div class="stat-note">财阀+大型企业仅贡献全国就业的12%</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">财阀企业利润增长（2017）</div><div class="stat-nb">54.8<span class="stat-unit">%</span></div><div class="stat-note">财阀企业营业利润增长，占全国企业利润40.8%</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">财阀企业 / 全国企业数量</div><div class="stat-nb">0.2<span class="stat-unit">%</span></div><div class="stat-note">财阀企业数量仅占韩国企业数量的0.2%</div></div>
+    </div>
+    <div class="callout" style="margin-top:2.5vh" data-anim><div class="q-big">韩国过度依赖财阀的模式导致了经济虽然持续增长，但却无法创造就业。不断膨胀的财阀盈利并不能转化为就业增长——增长主要来自半导体等就业创造能力低的企业。</div><div class="callout-src">—— 韩民族日报 / 日经亚洲评论 / 海峡时报 / 韩国中小风险企业部</div></div>
+  </div>
+  <div class="foot"><div>Page 28 · 被绑架的经济  |  就业与增长脱节</div><div>— · —</div></div>
+</section>
+
+<!-- 29 · 后陷阱困境之二——生育率悬崖 -->
+<section class="slide dark">
+  <div class="chrome"><div>后陷阱困境二 · 生育率危机 · KOSIS</div><div>29 / 34</div></div>
+  <div class="frame grid-2-6-6" style="padding-top:3vh">
+    <div style="display:flex; flex-direction:column; gap:2vh">
+      <div>
+        <div class="kicker" data-anim>困境二 · 人口寒冬</div>
+        <h2 class="h-xl" style="font-size:4vw" data-anim>韩国的"后陷阱"困境之二</h2>
+        <h3 class="h-md" style="margin-top:1.2vh; opacity:.85" data-anim>—— 生育率悬崖</h3>
+      </div>
+      <div class="grid-4" style="gap:1.5vh 2vw">
+        <div class="stat-card" data-anim><div class="stat-label">总和生育率（2022）</div><div class="stat-nb" style="font-size:4vw">0.78</div><div class="stat-note">全球倒数第一 · 1970年以来最低</div></div>
+        <div class="stat-card" data-anim><div class="stat-label">总和生育率（2024）</div><div class="stat-nb" style="font-size:4vw">0.75</div><div class="stat-note">降至历史新低</div></div>
+        <div class="stat-card" data-anim><div class="stat-label">总和生育率（2025 预估）</div><div class="stat-nb" style="font-size:4vw">0.80</div><div class="stat-note">小幅回升，仍处超低陷阱</div></div>
+        <div class="stat-card" data-anim><div class="stat-label">人口替代水平</div><div class="stat-nb" style="font-size:4vw">2.1</div><div class="stat-note">维持人口稳定所需替代水平</div></div>
+      </div>
+      <p class="body-zh" data-anim>在人口高速增长期，劳动力供给充足支撑了韩国连续27年两位数以上的经济增速，创造了汉江奇迹。而今，结婚欲望下降、育儿成本高、贫富分化、失业等多重因素下，韩国生育率持续处于全球最低位。</p>
+    </div>
+    <div></div>
+  </div>
+  <div class="foot"><div>Page 29 · 生育率悬崖  |  KOSIS · OECD</div><div>— · —</div></div>
+</section>
+
+<!-- 30 · 老龄化与劳动力危机 -->
+<section class="slide light">
+  <div class="chrome"><div>后陷阱困境二 · 老龄化 · IMF</div><div>30 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>加速老龄化 · 劳动力危机</div>
+    <h2 class="h-xl" style="font-size:4.4vw" data-anim>少子化、老龄化加剧的经济后果</h2>
+    <div class="grid-6" style="margin-top:3vh">
+      <div class="stat-card" data-anim><div class="stat-label">劳动力参与率</div><div class="stat-nb" style="font-size:4vw">77<span class="stat-unit">→ 64</span><span style="font-size:.25em;display:block;font-family:var(--sans-zh)">%</span></div><div class="stat-note">15–64岁劳动力参与率（1990 → 2022）</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">制造业60岁以上工人</div><div class="stat-nb" style="font-size:3.5vw">2023</div><div class="stat-note">制造业60岁+工人数量首次超越15–20岁年龄段</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">劳动力成本 / 运营成本占比</div><div class="stat-nb" style="font-size:4vw">13.5<span class="stat-unit">→ 18.6</span><span style="font-size:.25em;display:block;font-family:var(--sans-zh)">%</span></div><div class="stat-note">企业劳动力成本占比（2011 → 2020），年均升3.3%</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">社会保障支出 / GDP（2030预测）</div><div class="stat-nb" style="font-size:4vw">20<span class="stat-unit">%</span><span style="font-size:.2em;display:block;font-family:var(--sans-zh)">+</span></div><div class="stat-note">预计2030年养老金+医疗+社保支出占GDP比例（IMF）</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">人口年龄中位数</div><div class="stat-nb" style="font-size:4vw">17.3<span class="stat-unit">→ 44.5</span></div><div class="stat-note">人口年龄中位数（1966 → 2022），增长超27岁</div></div>
+      <div class="stat-card" data-anim><div class="stat-label">65岁以上人口占比</div><div class="stat-nb" style="font-size:4vw">14.5<span class="stat-unit">→ 17.5</span><span style="font-size:.25em;display:block;font-family:var(--sans-zh)">%</span></div><div class="stat-note">65岁+占比（2018 → 2022），预计2050年超40%</div></div>
+    </div>
+    <div class="callout" style="margin-top:2vh" data-anim><div class="q-big">从老龄化到深度老龄化仅用 <span style="font-family:var(--serif-en);font-weight:800;font-size:1.3em">18</span> 年，速度超日本。"未富先老"叠加"超低生育"——韩国面临的人口挑战在世界主要经济体中独一无二。</div></div>
+  </div>
+  <div class="foot"><div>Page 30 · 老龄化危机  |  韩国统计厅 · IMF · 联合国人口司</div><div>— · —</div></div>
+</section>
+
+<!-- 31 · 后陷阱困境之三——人才流失与经济韧性 -->
+<section class="slide dark">
+  <div class="chrome"><div>后陷阱困境三 · 人才流失 · Open Doors</div><div>31 / 34</div></div>
+  <div class="frame" style="padding-top:3vh">
+    <div class="kicker" data-anim>困境三 · 人才流失与经济韧性</div>
+    <h2 class="h-xl" style="font-size:4.4vw" data-anim>韩国的"后陷阱"困境之三——人才流失与经济韧性弱</h2>
+    <div class="split" style="margin-top:3vh">
+      <div>
+        <p class="body-zh" data-anim>政策偏向首尔首都圈，经济高度集中在服务业和制造业，资源和投资集中在首尔。<strong>釜山作为第二大城市也面临人才流失</strong>。2015—2021年，青年流入对首都圈人口增长的贡献率高达 <strong>78.5%</strong>。</p>
+        <p class="body-zh" style="margin-top:1.5vh" data-anim>人才外流不容忽视。韩国赴美留学数量2024年共计 <strong>43,149</strong> 人，2025年 <strong>42,293</strong> 人，稳居美国留学生源<strong>全球第三</strong>。</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2vh" data-anim>
+        <div class="stat-card"><div class="stat-label">青年流入首都圈贡献率</div><div class="stat-nb" style="font-size:4.5vw">78.5<span class="stat-unit">%</span></div><div class="stat-note">青年流入对首都圈人口增长贡献率</div></div>
+        <div class="stat-card"><div class="stat-label">全球留学生来源排名</div><div class="stat-nb" style="font-size:4.5vw">#3</div><div class="stat-note">韩国稳居美国留学生源全球第三</div></div>
+      </div>
+    </div>
+    <p class="body-serif" style="margin-top:2vh; font-size:max(15px,1.25vw); opacity:.8" data-anim>人才外流 + 区域失衡 + 外部经济脆弱性——韩国在跨越中等收入陷阱后，正面临"<strong>高等收入陷阱</strong>"的全新考验。</p>
+  </div>
+  <div class="foot"><div>Page 31 · 人才流失与经济韧性  |  Open Doors · 韩国统计厅</div><div>— · —</div></div>
+</section>
+
+<!-- ═══════════════════════ CONCLUSION ═══════════════════════ -->
+
+<!-- 32 · 核心结论 -->
+<section class="slide hero dark">
+  <div class="chrome"><div>总结 · 核心结论</div><div>32 / 34</div></div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>核心启示 · 韩国做对了什么</div>
+    <div style="display:grid; gap:2vh">
+      <p class="lead" data-anim>🌟 有竞争约束的产业政策打好基础——政府强力干预，但始终把企业推向国际市场</p>
+      <p class="lead" data-anim>🌟 超前的人力资本投资为未来提供养料——在还很穷的时候就大力投入教育</p>
+      <p class="lead" data-anim>🌟 创造公平起点的土地改革提供稳定之基——打破地主垄断，让增长成果被广泛分享</p>
+      <p class="lead" data-anim>🌟 化危机为转机的制度韧性——1997年危机倒逼金融、企业和劳动力市场深层改革</p>
+    </div>
+    <div class="callout" style="margin-top:1vh" data-anim><div class="q-big">韩国的核心经验：用有效的制度设计，将人口红利成功转化为创新红利，完成了从追赶型经济到创新型发达经济的历史性转身。</div></div>
+    <div class="meta-row" style="margin-top:2vh" data-anim><span>巴西的教训</span><span>·</span><span>保护主义无约束</span><span>·</span><span>人力资本积累不足</span><span>·</span><span>分配严重不均</span><span>·</span><span>制度寻租严重</span></div>
+  </div>
+  <div class="foot"><div>核心结论  |  跨越与陷落</div><div>— · —</div></div>
+</section>
+
+<!-- 33 · 遗留问题讨论 -->
+<section class="slide light">
+  <div class="chrome"><div>讨论 · 遗留问题</div><div>33 / 34</div></div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+    <div class="kicker" data-anim>开放问题 · 课堂讨论</div>
+    <h2 class="h-xl" style="font-size:4.6vw; margin-bottom:3vh" data-anim>遗留问题讨论</h2>
+    <div style="display:grid; gap:3vh; max-width:70vw">
+      <div class="callout" data-anim><div class="q-big">01　韩国经验可以被其他发展中国家复制吗？哪些是制度依赖的，哪些是可迁移的？</div></div>
+      <div class="callout" data-anim><div class="q-big">02　威权发展与民主化之间的张力如何处理？发展型国家模式在民主化后能否持续？</div></div>
+      <div class="callout" data-anim><div class="q-big">03　中国目前的处境与韩国哪个阶段最相似？"中等收入陷阱"对中国意味着什么？</div></div>
+    </div>
+  </div>
+  <div class="foot"><div>课堂讨论 · 遗留问题</div><div>— · —</div></div>
+</section>
+
+<!-- 34 · Q&A -->
+<section class="slide hero dark">
+  <div class="chrome"><div>谢谢聆听</div><div>34 / 34</div></div>
+  <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh; justify-items:center; text-align:center">
+    <div class="kicker" data-anim>发展经济学 · 小组汇报</div>
+    <h1 class="h-hero" style="font-size:9vw" data-anim>谢谢聆听</h1>
+    <p class="lead" data-anim>跨越与陷落：韩国如何突破"中等收入陷阱"？——基于与巴西的对比分析</p>
+    <p class="body-zh" data-anim style="opacity:.65">欢迎提问 · Q&amp;A</p>
+    <div class="meta-row" style="margin-top:2vh" data-anim><span>李奥琳</span><span>·</span><span>王天玉</span><span>·</span><span>曾子杰</span><span>·</span><span>张增辉</span></div>
+  </div>
+  <div class="foot"><div>发展经济学小组汇报  |  谢谢聆听</div><div>— 2026 —</div></div>
+</section>
+
+</div><!-- /#deck -->
+
+<div id="nav"></div>
+
+<script>
+/* =============== WebGL =============== */
+const VS=`attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}`;
+const FS_DARK=`precision highp float;
+uniform vec2 u_resolution;uniform float u_time;uniform vec2 u_mouse;
+vec3 palette(float t,vec3 a,vec3 b,vec3 c,vec3 d){return a+b*cos(6.28318*(c*t+d));}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution.xy;
+  vec2 p=uv*2.0-1.0;p.x*=u_resolution.x/u_resolution.y;
+  vec2 m=u_mouse*2.0-1.0;m.x*=u_resolution.x/u_resolution.y;
+  float md=length(p-m);
+  float mr=sin(md*15.0-u_time*4.0)*exp(-md*3.0);p+=mr*0.08;
+  vec2 p0=p;
+  for(float i=1.0;i<4.0;i++){
+    p.x+=0.1/i*sin(i*3.0*p.y+u_time*0.4)+0.05;
+    p.y+=0.1/i*cos(i*2.0*p.x+u_time*0.3)-0.05;
+  }
+  float r=length(p);float ang=atan(p.y,p.x);
+  vec3 a=vec3(0.12,0.12,0.13);
+  vec3 b=vec3(0.03,0.04,0.05);
+  vec3 c=vec3(1.0,1.0,1.0);
+  vec3 d=vec3(0.1,0.2,0.4);
+  vec3 col=palette(r*1.5+p0.x*0.5+u_time*0.1,a,b,c,d);
+  float disp=sin(r*25.0-u_time*1.5+ang*2.0)*0.5+0.5;
+  col+=vec3(disp*0.015,disp*0.01,disp*0.02);
+  float hi=pow(sin(p.x*4.0+p.y*3.0+u_time)*0.5+0.5,8.0);
+  col+=hi*0.08;
+  vec3 base=vec3(0.05,0.05,0.06);
+  col=mix(base,col,0.85);
+  gl_FragColor=vec4(col,1.0);
+}`;
+const FS_LIGHT=`precision highp float;
+uniform vec2 u_resolution;uniform float u_time;uniform vec2 u_mouse;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);
+  float a=hash(i),b=hash(i+vec2(1,0));
+  float c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));
+  vec2 u=f*f*(3.0-2.0*f);
+  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;
+}
+float fbm(vec2 p){
+  float v=0.0,a=0.5;
+  mat2 m=mat2(0.80,0.60,-0.60,0.80);
+  for(int i=0;i<5;i++){v+=a*noise(p);p=m*p*2.02;a*=0.5;}
+  return v;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution.xy;
+  vec2 p=uv;p.x*=u_resolution.x/u_resolution.y;
+  vec2 m=u_mouse;m.x*=u_resolution.x/u_resolution.y;
+  vec2 md=p-m;float dl=length(md);
+  p+=normalize(md+vec2(0.0001))*exp(-dl*5.0)*0.03;
+  vec2 q=vec2(fbm(p*1.8+u_time*0.07),fbm(p*1.8+vec2(5.2,1.3)+u_time*0.06));
+  vec2 r=vec2(fbm(p*2.0+q*1.3+vec2(1.7,9.2)+u_time*0.05),
+              fbm(p*2.0+q*1.3+vec2(8.3,2.8)+u_time*0.04));
+  float f=fbm(p*2.2+r*1.5);
+  vec3 silverDark=vec3(0.86,0.85,0.84);
+  vec3 paper=vec3(0.955,0.945,0.925);
+  vec3 col=mix(silverDark,paper,f);
+  float ph=r.x*2.2+u_time*0.35;
+  col+=vec3(0.78,0.62,0.92)*sin(ph)*0.055;
+  col+=vec3(0.55,0.72,0.95)*sin(ph*0.8+2.0)*0.05;
+  float hl=smoothstep(0.48,0.92,f);
+  col+=hl*0.06;
+  gl_FragColor=vec4(col,1.0);
+}`;
+const mouse={x:0.5,y:0.5};
+addEventListener('mousemove',e=>{mouse.x=e.clientX/innerWidth;mouse.y=e.clientY/innerHeight});
+function bootGL(id,fs){
+  const c=document.getElementById(id);
+  const gl=c.getContext('webgl',{alpha:false,antialias:true});
+  if(!gl)return ()=>false;
+  const mk=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh};
+  const prog=gl.createProgram();
+  gl.attachShader(prog,mk(gl.VERTEX_SHADER,VS));
+  gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+  const pos=gl.getAttribLocation(prog,'position');
+  gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const lR=gl.getUniformLocation(prog,'u_resolution');
+  const lT=gl.getUniformLocation(prog,'u_time');
+  const lM=gl.getUniformLocation(prog,'u_mouse');
+  const resize=()=>{
+    const d=Math.min(window.devicePixelRatio||1,2);
+    c.width=innerWidth*d;c.height=innerHeight*d;
+    gl.viewport(0,0,c.width,c.height);
+  };
+  addEventListener('resize',resize);resize();
+  return(t)=>{gl.uniform2f(lR,c.width,c.height);gl.uniform1f(lT,t);gl.uniform2f(lM,mouse.x,1-mouse.y);gl.drawArrays(gl.TRIANGLES,0,6);return true;};
+}
+let drawDark=null,drawLight=null,glRAF=0,glT0=Date.now();
+function startGL(){
+  if(window.__lowPowerMode||glRAF)return;
+  if(!drawDark)drawDark=bootGL('bg-dark',FS_DARK);
+  if(!drawLight)drawLight=bootGL('bg-light',FS_LIGHT);
+  glT0=Date.now();
+  function loop(){
+    if(window.__lowPowerMode){glRAF=0;return;}
+    const t=(Date.now()-glT0)/1000;
+    drawDark(t);drawLight(t);
+    glRAF=requestAnimationFrame(loop);
+  }
+  glRAF=requestAnimationFrame(loop);
+}
+function stopGL(){if(glRAF)cancelAnimationFrame(glRAF);glRAF=0;}
+startGL();
+addEventListener('ppt-low-power-change',e=>{e.detail.on?stopGL():startGL();});
+
+const deck=document.getElementById('deck');
+const slides=deck.querySelectorAll('.slide');
+const nav=document.getElementById('nav');
+let idx=0,total=slides.length,lock=false;
+deck.style.width=(total*100)+'vw';
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='dot';b.dataset.i=i;b.setAttribute('aria-label','Page '+(i+1));
+  b.onclick=()=>go(i);
+  nav.appendChild(b);
+});
+function go(n){
+  if(lock)return;
+  idx=Math.max(0,Math.min(total-1,n));
+  window.__currentSlideIndex=idx;
+  deck.style.transform=`translateX(${-idx*100}vw)`;
+  nav.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+  const el=slides[idx];
+  const th=el.dataset.theme||(el.classList.contains('light')?'light':(el.classList.contains('dark')?'dark':'dark'));
+  document.body.classList.toggle('light-bg',th==='light');
+  if(window.__playSlide)setTimeout(()=>window.__playSlide(idx),450);
+  lock=true;setTimeout(()=>lock=false,700);
+}
+const ov=document.createElement('div');
+ov.id='overview';
+ov.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(var(--ink-rgb),.92);backdrop-filter:blur(12px);display:none;overflow-y:auto;padding:4vh 4vw';
+document.body.appendChild(ov);
+let overviewOn=false;
+function buildOverview(){
+  ov.innerHTML='';
+  const grid=document.createElement('div');
+  grid.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:2vh 1.6vw;max-width:90vw;margin:0 auto';
+  slides.forEach((s,i)=>{
+    const card=document.createElement('div');
+    card.style.cssText='cursor:pointer;border-radius:6px;overflow:hidden;border:2px solid '+(i===idx?'rgba(var(--paper-rgb),.8)':'rgba(var(--paper-rgb),.15)')+';transition:border-color .2s';
+    card.onmouseenter=()=>card.style.borderColor='rgba(var(--paper-rgb),.6)';
+    card.onmouseleave=()=>card.style.borderColor=i===idx?'rgba(var(--paper-rgb),.8)':'rgba(var(--paper-rgb),.15)';
+    const wrap=document.createElement('div');
+    wrap.style.cssText='width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;pointer-events:none;background:'+(s.classList.contains('light')?'var(--paper)':'var(--ink)');
+    const clone=s.cloneNode(true);
+    clone.style.cssText='width:100vw;height:100vh;transform:scale('+(1/4.5)+');transform-origin:top left;position:absolute;top:0;left:0;pointer-events:none';
+    wrap.appendChild(clone);
+    const label=document.createElement('div');
+    label.style.cssText='padding:6px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);opacity:.7';
+    label.textContent=(i+1)+' / '+total;
+    card.appendChild(wrap);card.appendChild(label);
+    card.onclick=()=>{toggleOverview();go(i)};
+    grid.appendChild(card);
+  });
+  ov.appendChild(grid);
+}
+function toggleOverview(){
+  overviewOn=!overviewOn;
+  if(overviewOn){buildOverview();ov.style.display='block';}
+  else{ov.style.display='none';}
+}
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();toggleOverview();return;}
+  if(e.key&&e.key.toLowerCase()==='b'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    e.preventDefault();window.__setLowPowerMode(!window.__lowPowerMode);return;
+  }
+  if(overviewOn)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='ArrowDown'){
+    if(window.__pipeAdvance&&window.__pipeAdvance())return;
+    go(idx+1);return;
+  }
+  if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp')go(idx-1);
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(total-1);
+});
+let wheelTO=null,wheelAcc=0;
+addEventListener('wheel',e=>{
+  wheelAcc+=e.deltaY+e.deltaX;
+  if(Math.abs(wheelAcc)>50){
+    if(wheelAcc>0&&window.__pipeAdvance&&window.__pipeAdvance()){wheelAcc=0;}
+    else{go(idx+(wheelAcc>0?1:-1));wheelAcc=0;}
+  }
+  clearTimeout(wheelTO);wheelTO=setTimeout(()=>wheelAcc=0,150);
+},{passive:true});
+let tx=0,ty=0;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{
+  const dx=(e.changedTouches[0].clientX-tx);
+  const dy=(e.changedTouches[0].clientY-ty);
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){
+    if(dx<0&&window.__pipeAdvance&&window.__pipeAdvance())return;
+    go(idx+(dx<0?1:-1));
+  }
+},{passive:true});
+go(0);
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+<script type="module">
+let motion;
+try{motion=await import('./assets/motion.min.js');}
+catch(e1){
+  try{motion=await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');}
+  catch(e2){
+    console.warn('[motion] failed',e1,e2);
+    document.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='1';el.style.transform='none'});
+  }
+}
+if(motion){
+  const{animate,stagger}=motion;
+  document.body.classList.add('motion-ready');
+  const EASE=[.22,1,.36,1];
+  const slides=[...document.querySelectorAll('.slide')];
+  let pipeStep=-1,lastIdx=-1;
+  function reset(s){s.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='';el.style.transform=''});}
+  function revealStatic(s){reset(s);document.getAnimations?.().forEach(a=>a.cancel());s.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='1';el.style.transform='none'});}
+  function playSlide(i){
+    const s=slides[i];if(!s)return;lastIdx=i;
+    const recipe=s.dataset.animate||(s.classList.contains('hero')?'hero':'cascade');
+    if(window.__lowPowerMode){revealStatic(s);return;}
+    if(recipe==='pipeline'){pipeStep=-1;s.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='0.15';el.style.transform='none'});return;}
+    reset(s);const all=[...s.querySelectorAll('[data-anim]')];if(!all.length)return;
+    if(recipe==='directional'){
+      const L=all.filter(el=>el.dataset.anim==='left'),D=all.filter(el=>el.dataset.anim==='divider'),R=all.filter(el=>el.dataset.anim==='right'),O=all.filter(el=>!['left','right','divider'].includes(el.dataset.anim));
+      if(O.length)animate(O,{opacity:[0,1],y:[12,0]},{duration:.6,delay:stagger(.1,{start:.15}),easing:EASE});
+      if(L.length)animate(L,{opacity:[0,1],x:[-24,0]},{duration:.8,delay:.35,easing:EASE});
+      if(D.length)animate(D,{opacity:[0,.25]},{duration:.5,delay:.9});
+      if(R.length)animate(R,{opacity:[0,1],x:[24,0]},{duration:.8,delay:1.0,easing:EASE});
+      return;
+    }
+    if(recipe==='quote'){
+      const lines=all.filter(el=>el.dataset.anim==='line'),others=all.filter(el=>el.dataset.anim!=='line');
+      if(others.length)animate(others,{opacity:[0,1],y:[8,0]},{duration:.6,delay:stagger(.12,{start:.2}),easing:EASE});
+      if(lines.length)animate(lines,{opacity:[.35,1],y:[10,0]},{duration:.8,delay:stagger(.55,{start:.5}),easing:EASE});
+      return;
+    }
+    if(recipe==='hero'){animate(all,{opacity:[0,1],y:[14,0]},{duration:.9,delay:stagger(.16,{start:.2}),easing:EASE});return;}
+    animate(all,{opacity:[0,1],y:[16,0]},{duration:.75,delay:stagger(.1,{start:.15}),easing:EASE});
+  }
+  function pipeAdvance(){
+    if(window.__lowPowerMode)return false;
+    const s=slides[lastIdx];if(!s||s.dataset.animate!=='pipeline')return false;
+    const steps=[...s.querySelectorAll('[data-anim="step"]')],arrows=[...s.querySelectorAll('[data-anim="arrow"]')];
+    if(pipeStep>=steps.length-1)return false;
+    pipeStep++;animate(steps[pipeStep],{opacity:[0.15,1],y:[8,0]},{duration:.5,easing:EASE});
+    if(pipeStep>0&&arrows[pipeStep-1])animate(arrows[pipeStep-1],{opacity:[0.15,.7]},{duration:.3,delay:.15});
+    return true;
+  }
+  window.__playSlide=playSlide;window.__pipeAdvance=pipeAdvance;playSlide(0);
+}
+</script>
+</body>
+</html>
